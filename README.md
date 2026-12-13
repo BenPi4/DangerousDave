@@ -1,7 +1,5 @@
 # Dangerous Dave – Level 1 (ECS demo)
 
-One full level of Dangerous Dave, built on the course's **bagel** ECS engine with SDL3 (no sound).
-
 ## Controls
 | Key | Action |
 |---|---|
