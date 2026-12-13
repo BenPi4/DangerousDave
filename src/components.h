@@ -178,6 +178,7 @@ namespace dave
 		int       score  = 0;
 		int       lives  = 3;
 		float     spawnX = 0, spawnY = 0;
+		bool      enterHeld = false;	// Enter was down last frame (to detect a new press)
 	};
 
 	// Storage: Sparse - singleton (one camera entity).

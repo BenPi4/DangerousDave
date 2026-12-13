@@ -100,24 +100,26 @@ namespace dave
 
 	void GameFlowSystem::update()
 	{
-		static bool enterHeld = false;
-		const bool* k = SDL_GetKeyboardState(nullptr);
-		const bool enter = k[SDL_SCANCODE_RETURN] || k[SDL_SCANCODE_KP_ENTER];
-		const bool pressed = enter && !enterHeld;
-		enterHeld = enter;
-		if (!pressed)
-			return;
-
 		GameState* gs = gameState();
 		if (!gs)
 			return;
+
+		const bool* k = SDL_GetKeyboardState(nullptr);
+		const bool enter = k[SDL_SCANCODE_RETURN] || k[SDL_SCANCODE_KP_ENTER];
+		const bool pressed = enter && !gs->enterHeld;
+		gs->enterHeld = enter;
+		if (!pressed)
+			return;
+
 		if (gs->phase == GamePhase::Start) {
 			gs->phase = GamePhase::Playing;
 		} else if (gs->phase == GamePhase::Won || gs->phase == GamePhase::GameOver) {
 			clearWorld();
 			loadLevel();
-			if ((gs = gameState()))
+			if ((gs = gameState())) {
 				gs->phase = GamePhase::Playing;
+				gs->enterHeld = true;	// the new game state must not see this press again
+			}
 		}
 	}
 
